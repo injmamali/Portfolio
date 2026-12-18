@@ -12,12 +12,49 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Image ratio & framing fix -->
+  <style>
+    .portrait-frame {
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .about-photo {
+      overflow: hidden;
+    }
+    .about-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .project-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
   <div id="loader" aria-label="Loading portfolio">
     <div class="loader-mark"><span></span><span></span><span></span></div>
-    <p>CREATING EXPERIENCE</p>
     <div class="loader-track"><span></span></div>
   </div>
 
@@ -61,7 +98,6 @@
         </div>
         <div class="social-links hero-social" aria-label="Social links">
           <a href="https://instagram.com/_ur._inzmaam.06" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://github.com/injmamali" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="https://in.linkedin.com/in/inzmaam-ali-9566372a6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         </div>
       </div>
@@ -164,40 +200,35 @@
           <div class="project-image"><img src="project3.jpg" alt="Internet Speed Test project"><span class="project-type">WEB TOOL</span></div>
           <div class="project-info"><div><h3>Speed Test</h3><p>Check download speed, upload speed and ping.</p></div><a href="https://injmamali.github.io/Speed-test-/" target="_blank" rel="noopener" aria-label="Open Speed Test"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
         </article>
-        </article>
-<article class="project-card reveal" data-category="web">
-  <div class="project-image">
-    <img src="project7.jpg" alt="Golden Fairy Resort Website">
-    <span class="project-type">WEB DESIGN</span>
-  </div>
-  <div class="project-info">
-    <div>
-      <h3>Golden Fairy Resort</h3>
-      <p>Premium resort website for weddings, celebrations and room bookings.</p>
-    </div>
-    <a href="https://injmamali.github.io/goldenfairyresortgonda/#booking"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Open Golden Fairy Resort">
-      <i class="fa-solid fa-arrow-up-right-from-square"></i>
-    </a>
-  </div>
-</article>
-        <article class="project-card reveal" data-category="creative">
-          <div class="project-image"><img src="project4.jpg" alt="Internet Speed Test project"><span class="project-type">CREATIVE</span></div>
-          <div class="project-info"><div><h3>
-          Video Editing Showcase</h3><p>Professional video editing, cinematic effects and transitions.</p></div></div>
+        <article class="project-card reveal" data-category="web">
+          <div class="project-image">
+            <img src="project7.jpg" alt="Golden Fairy Resort Website">
+            <span class="project-type">WEB DESIGN</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Golden Fairy Resort</h3>
+              <p>Premium resort website for weddings, celebrations and room bookings.</p>
+            </div>
+            <a href="https://goldenfairyresortgonda.site.je"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Open Golden Fairy Resort">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
         </article>
         <article class="project-card reveal" data-category="creative">
-          <div class="project-image"><img src="project5.jpg" alt="Internet Speed Test project"><span class="project-type">CREATIVE</span></div>
-          <div class="project-info"><div><h3>
-        Photo Editing Showcase  </h3><p>Professional photo retouching, background editing and creative designs. </p></div></div>
+          <div class="project-image"><img src="project4.jpg" alt="Video Editing Showcase"><span class="project-type">CREATIVE</span></div>
+          <div class="project-info"><div><h3>Video Editing Showcase</h3><p>Professional video editing, cinematic effects and transitions.</p></div></div>
         </article>
-        
         <article class="project-card reveal" data-category="creative">
-          <div class="project-image"><img src="project6.jpg" alt="Internet Speed Test project"><span class="project-type">CREATIVE</span></div>
-          <div class="project-info"><div><h3>
-        AI Creative Work  </h3><p>AI-generated images, creative designs, AI art and digital content.</p></div></div>
+          <div class="project-image"><img src="project5.jpg" alt="Photo Editing Showcase"><span class="project-type">CREATIVE</span></div>
+          <div class="project-info"><div><h3>Photo Editing Showcase</h3><p>Professional photo retouching, background editing and creative designs.</p></div></div>
+        </article>
+        <article class="project-card reveal" data-category="creative">
+          <div class="project-image"><img src="project6.jpg" alt="AI Creative Work"><span class="project-type">CREATIVE</span></div>
+          <div class="project-info"><div><h3>AI Creative Work</h3><p>AI-generated images, creative designs, AI art and digital content.</p></div></div>
         </article>
       </div>
     </section>
@@ -212,7 +243,6 @@
         <span class="tool-chip"><i class="fa-brands fa-html5"></i> HTML5</span>
         <span class="tool-chip"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
         <span class="tool-chip"><i class="fa-brands fa-js"></i> JavaScript</span>
-        <span class="tool-chip"><i class="fa-brands fa-github"></i> GitHub</span>
         <span class="tool-chip"><i class="fa-solid fa-video"></i> Video Editing Apps</span>
         <span class="tool-chip"><i class="fa-regular fa-image"></i> Photo Editing Apps</span>
         <span class="tool-chip"><i class="fa-solid fa-robot"></i> ChatGPT</span>
@@ -245,13 +275,12 @@
           <p>Have an idea, a website requirement or a creative project? Send me a message and let's talk.</p>
           <div class="contact-social social-links">
             <a href="https://instagram.com/_ur._inzmaam.06" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://github.com/injmamali" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
             <a href="https://in.linkedin.com/in/inzmaam-ali-9566372a6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
           </div>
         </div>
         <form class="contact-form" id="contactForm">
-          <label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Enter your name" required>
-          <label for="email">Email address</label><input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <label for="name">Your name</label><input type="text" id="name" name="from_name" placeholder="Enter your name" required>
+          <label for="email">Email address</label><input type="email" id="email" name="from_email" placeholder="you@example.com" required>
           <label for="subject">What can I help with?</label><input type="text" id="subject" name="subject" placeholder="Website, video, photo, AI..." required>
           <label for="message">Your message</label><textarea id="message" name="message" rows="4" placeholder="Tell me a little about your idea..." required></textarea>
           <button class="button button-primary submit-button" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
@@ -271,10 +300,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
-    if (window.emailjs) emailjs.init("zvmWF94X22vmeO9_1");
+    if (window.emailjs) {
+      emailjs.init({ publicKey: "zvmWF94X22vmeO9_1" });
+    }
   </script>
-  <script src="projects-bridge.js"></script>
-  <script src="script.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+  <script src="projects-bridge.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

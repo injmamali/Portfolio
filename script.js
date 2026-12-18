@@ -1,6 +1,6 @@
 /* =========================================
    INZMAAM ALI PORTFOLIO - FIXED SCRIPT
-   Works with the supplied index.html/style.css
+   Updated with new EmailJS IDs
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (loader) loader.classList.add("hidden");
   };
   window.addEventListener("load", hideLoader, { once: true });
-  // Fallback in case an external asset takes too long to load.
   window.setTimeout(hideLoader, 4500);
 
   // 2) Typing animation
@@ -51,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     typeEffect();
   }
 
-  // 3) Mobile navigation (IDs matched to index.html)
+  // 3) Mobile navigation
   const menuToggle = $("#menuToggle");
   const mainNav = $("#mainNav");
 
@@ -111,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5) Custom cursor (matches .cursor-dot and .cursor-ring in HTML/CSS)
+  // 5) Custom cursor
   const cursorDot = $(".cursor-dot");
   const cursorRing = $(".cursor-ring");
   const canUseCustomCursor = window.matchMedia("(pointer: fine)").matches;
@@ -155,17 +154,15 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach(item => item.classList.add("visible"));
   }
 
-  // 7) Project filters
+  // 7) Project filters (queries live DOM so admin-added projects filter too)
   const filterButtons = $$(".filter-btn");
-  const projectCards = $$(".project-card");
-
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter || "all";
 
       filterButtons.forEach(item => item.classList.toggle("active", item === button));
 
-      projectCards.forEach(card => {
+      $$(".project-card").forEach(card => {
         const show = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !show);
       });
@@ -209,10 +206,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // 11) Contact form - EmailJS
+  // 11) Contact form - EmailJS (UPDATED IDs)
   const contactForm = $("#contactForm");
   const formStatus = $("#formStatus");
   const submitButton = $(".submit-button", contactForm || document);
+
+  const EMAILJS_SERVICE_ID = "service_if5kfbs";
+  const EMAILJS_TEMPLATE_ID = "template_pt2o6g6";
+  const EMAILJS_PUBLIC_KEY = "zvmWF94X22vmeO9_1";
 
   if (contactForm) {
     contactForm.addEventListener("submit", async event => {
@@ -227,11 +228,21 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const nameVal = $("#name", contactForm)?.value.trim() || "";
+      const emailVal = $("#email", contactForm)?.value.trim() || "";
+      const subjectVal = $("#subject", contactForm)?.value.trim() || "";
+      const messageVal = $("#message", contactForm)?.value.trim() || "";
+
+      // Sends both {{from_name}}/{{from_email}} and {{name}}/{{email}}/{{title}}
+      // so it works regardless of which variable names are saved in your template.
       const formData = {
-        name: $("#name", contactForm)?.value.trim() || "",
-        email: $("#email", contactForm)?.value.trim() || "",
-        subject: $("#subject", contactForm)?.value.trim() || "",
-        message: $("#message", contactForm)?.value.trim() || ""
+        name: nameVal,
+        from_name: nameVal,
+        email: emailVal,
+        from_email: emailVal,
+        subject: subjectVal,
+        title: subjectVal,
+        message: messageVal
       };
 
       if (formStatus) formStatus.textContent = "Sending message...";
@@ -241,15 +252,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       try {
-        // These IDs are retained from the supplied script.
-        // Confirm they match the EmailJS account and email template.
-        await window.emailjs.send("service_j5vb8wn", "template_3viv8zl", formData);
+        await window.emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          formData,
+          { publicKey: EMAILJS_PUBLIC_KEY }
+        );
         if (formStatus) formStatus.textContent = "Message sent successfully!";
         contactForm.reset();
       } catch (error) {
         console.error("EmailJS error:", error);
         if (formStatus) {
-          formStatus.textContent = "Message send nahi hua. EmailJS service/template settings check karein.";
+          const msg = (error && (error.text || error.message)) ? (error.text || error.message) : JSON.stringify(error);
+          formStatus.textContent = "Error: " + msg;
         }
       } finally {
         if (submitButton) {

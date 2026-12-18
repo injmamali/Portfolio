@@ -6,12 +6,11 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "inzmaam_projects_v1";   // projects data
-  var PASS_KEY = "inzmaam_admin_pass";       // password
-  var SESSION_KEY = "inzmaam_admin_session"; // login session
+  var STORAGE_KEY = "inzmaam_projects_v1";
+  var PASS_KEY = "inzmaam_admin_pass";
+  var SESSION_KEY = "inzmaam_admin_session";
   var DEFAULT_PASS = "inzmaam2026";
 
-  /* ---- Default seed (matches current hardcoded homepage projects) ---- */
   var DEFAULT_PROJECTS = [
     { id: "seed-0", title: "Resume Builder", description: "Online resume builder with PDF download.", image: "project.jpg", badge: "WEB TOOL", link: "https://injmamali.github.io/Resume/", category: "web", featured: false },
     { id: "seed-1", title: "Image Compressor", description: "Resize and compress images instantly.", image: "project2.jpg", badge: "WEB TOOL", link: "https://injmamali.github.io/Image-resizer-and-compressor/", category: "web", featured: false },
@@ -25,7 +24,6 @@
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
-  /* ================= Storage helpers ================= */
   function loadProjects() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -50,7 +48,6 @@
     return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
   }
 
-  /* ================= UI helpers ================= */
   var toastTimer = null;
   function toast(msg, isErr) {
     var t = $("#toast");
@@ -70,9 +67,7 @@
     return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
 
-  /* ================= Login / Session ================= */
   function isLoggedIn() { return sessionStorage.getItem(SESSION_KEY) === "1"; }
-
   function showLogin() { $("#loginScreen").classList.remove("hidden"); $("#panel").classList.add("hidden"); }
   function showPanel() { $("#loginScreen").classList.add("hidden"); $("#panel").classList.remove("hidden"); renderAll(); }
 
@@ -104,7 +99,6 @@
     });
   }
 
-  /* ================= Stats ================= */
   function renderStats(list) {
     $("#statTotal").textContent = list.length;
     $("#statWeb").textContent = list.filter(function (p) { return p.category === "web"; }).length;
@@ -114,7 +108,6 @@
     $("#statUpdated").textContent = ts ? new Date(parseInt(ts, 10)).toLocaleDateString() : "—";
   }
 
-  /* ================= Project list (search/filter/drag) ================= */
   var currentFilter = "all";
   var searchTerm = "";
   var dragId = null;
@@ -166,14 +159,12 @@
       item.querySelector(".act-edit").addEventListener("click", function () { startEdit(p); });
       item.querySelector(".act-del").addEventListener("click", function () { deleteProject(p); });
 
-      /* drag reorder */
       item.addEventListener("dragstart", function () {
         dragId = id;
         item.classList.add("dragging");
       });
       item.addEventListener("dragend", function () {
         item.classList.remove("dragging");
-        /* read DOM order and persist */
         var order = $$("#projectList .project-item").map(function (el) { return el.getAttribute("data-id"); });
         var current = loadProjects();
         current.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
@@ -193,7 +184,6 @@
     });
   }
 
-  /* ================= Add / Edit / Delete ================= */
   function resetForm() {
     $("#projectForm").reset();
     $("#editId").value = "";
@@ -270,7 +260,6 @@
 
     $("#cancelEdit").addEventListener("click", resetForm);
 
-    /* image preview + remove */
     $("#fImage").addEventListener("input", function () {
       var v = this.value.trim();
       if (v) { $("#previewImg").src = v; $("#imgPreview").classList.remove("hidden"); }
@@ -282,7 +271,6 @@
       $("#imgPreview").classList.add("hidden");
     });
 
-    /* upload image -> base64 (with size check) */
     $("#fImageFile").addEventListener("change", function () {
       var file = this.files && this.files[0];
       if (!file) return;
@@ -302,7 +290,6 @@
     });
   }
 
-  /* ================= Search / filter tabs ================= */
   function initFilters() {
     $("#searchBox").addEventListener("input", function () {
       searchTerm = this.value.trim().toLowerCase();
@@ -317,7 +304,6 @@
     });
   }
 
-  /* ================= Backup: export / import / reset ================= */
   function downloadJSON(obj, name) {
     var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
@@ -364,7 +350,6 @@
       }
     });
 
-    /* password change */
     $("#btnChangePass").addEventListener("click", function () {
       var v = $("#newPass").value;
       if (v.length < 4) { $("#passNote").textContent = "Password kam se kam 4 characters ka hona chahiye."; return; }
@@ -377,7 +362,6 @@
 
   function renderAll() { renderList(); }
 
-  /* ================= Boot ================= */
   document.addEventListener("DOMContentLoaded", function () {
     $("#adminYear").textContent = new Date().getFullYear();
     initAuth();
